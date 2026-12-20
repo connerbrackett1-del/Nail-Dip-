@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nail Dip Catalog</title>
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#1b2340;--mute:#66708f;--line:#dde4f2;--teal:#0f9d8f;--blue:#3a6ff0;--indigo:#5b3fd6;--amber:#f5a623;--green:#2fb36a;--bad:#d4452f;--r:16px;--sh:0 2px 6px rgba(27,35,64,.07),0 10px 24px rgba(27,35,64,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1327;--card:#171e3a;--ink:#eaeefc;--mute:#9aa6cc;--line:#2a3560;--teal:#35cdbd;--blue:#7b9bff;--indigo:#a18bff;--sh:0 2px 6px rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#0f9d8f 0%,#3a6ff0 55%,#5b3fd6 100%);color:#fff;padding:30px 18px 58px;position:relative;overflow:hidden;min-height:210px}
+header::before{content:"";position:absolute;inset:0;background:var(--bn,none) center/cover}
+header.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,157,143,.75),rgba(58,111,240,.45),rgba(91,63,214,.6))}
+header.ph .art{display:none}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.exb{position:absolute;top:8px;right:8px;background:var(--amber);color:#1b2340;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;z-index:1}
+header h1{margin:0;font:700 1.7rem Georgia,"Times New Roman",serif;letter-spacing:.2px}
+header p{margin:4px 0 0;opacity:.9}
+.hd{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:6px 14px;font-size:.85rem;backdrop-filter:blur(4px)}
+.stat b{display:block;font-size:1.25rem;line-height:1.1}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}
+nav{display:flex;gap:6px;overflow-x:auto;background:var(--card);border-radius:99px;padding:6px;box-shadow:var(--sh);max-width:980px;margin:-24px auto 0;position:sticky;top:8px;z-index:5}
+nav button{border:0;background:none;color:var(--mute);padding:9px 16px;font:700 .92rem inherit;font-family:inherit;cursor:pointer;border-radius:99px;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{background:var(--bg)}
+nav button.on{color:#fff;background:var(--tc,var(--teal))}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px}
+input[type=color]{padding:2px;height:40px;width:56px;cursor:pointer}
+input[type=checkbox]{width:auto;accent-color:var(--teal)}
+.bar input[type=search]{flex:1;min-width:150px}
+button.b{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border:0;border-radius:12px;padding:10px 16px;font:700 .95rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(58,111,240,.3);transition:transform .12s}
+button.b:hover{transform:translateY(-1px)}
+button.b.alt{background:var(--card);color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+button.b.del{background:var(--bad);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);border-top:5px solid var(--c,var(--teal));transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.chip{height:130px;background-size:cover;background-position:center;position:relative}
+.chip:after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:linear-gradient(transparent,rgba(0,0,0,.18))}
+.chip.matte{filter:saturate(.8)}
+.tag{position:absolute;top:8px;left:8px;background:var(--indigo);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;z-index:1}
+.body{padding:12px 14px;flex:1}
+.body h3{margin:0 0 2px;font:700 1.08rem Georgia,serif}
+.meta{color:var(--mute);font-size:.85rem}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border-radius:99px;padding:2px 9px;font-size:.78rem;font-weight:700}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--pc,var(--mute))}
+.dl{margin:8px 0 0;font-size:.85rem}.dl span{color:var(--mute)}
+.act{display:flex;gap:6px;padding:10px 12px;background:var(--bg);flex-wrap:wrap}
+.act button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700}
+.act button:hover{border-color:var(--blue)}
+.act button.on{color:#fff;border-color:transparent}
+.act button.k-like.on{background:var(--green)}.act button.k-dislike.on{background:var(--bad)}.act button.k-used.on{background:var(--blue)}
+.empty{text-align:center;color:var(--mute);padding:46px 14px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.empty .em{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.empty .em i{width:22px;height:22px;border-radius:50%}
+dialog{border:0;border-radius:20px;padding:0;width:min(580px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh}
+dialog::backdrop{background:rgba(14,19,39,.6)}
+form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form h2{grid-column:1/-1;margin:-20px -20px 4px;padding:16px 20px;color:#fff;background:linear-gradient(120deg,var(--teal),var(--blue),var(--indigo));font:700 1.2rem Georgia,serif}
+label{display:flex;flex-direction:column;font-size:.82rem;font-weight:700;color:var(--mute);gap:4px}
+label.full,.full{grid-column:1/-1}
+label.row{flex-direction:row;align-items:center;gap:8px}
+.warn{grid-column:1/-1;background:#fff0c9;color:#5b4300;border-radius:12px;padding:9px 12px;font-size:.85rem;display:none}
+.pv{width:100%;height:110px;border:1.5px dashed var(--line);border-radius:12px;background-size:cover;background-position:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp .big{height:240px;border-radius:var(--r);box-shadow:var(--sh);background-size:cover;background-position:center}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.9rem;vertical-align:top}
+.tbl th{background:var(--bg);color:var(--mute);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+#totop{position:fixed;right:16px;bottom:18px;z-index:40;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border:0;border-radius:99px;padding:11px 16px;font:700 .9rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(27,35,64,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:#1b2340;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:transform .2s;z-index:50;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{background:var(--amber);color:#1b2340;border:0;border-radius:99px;padding:6px 14px;font:700 .85rem inherit;font-family:inherit;cursor:pointer}
+.undo{margin-left:auto;background:rgba(255,255,255,.95);color:#1b2340;border:0;border-radius:99px;padding:8px 16px;font:700 .85rem inherit;font-family:inherit;cursor:pointer}
+.undo:disabled{opacity:.45;cursor:default}
+.act button.rm{color:var(--bad);margin-left:auto}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.plan{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;border:2px solid transparent;position:relative}
+.plan.cur{border-color:var(--teal)}
+.plan.pro,.plan.studio{background:linear-gradient(160deg,var(--card),var(--bg))}
+.plan.studio.cur,.plan.studio{border-color:var(--indigo)}
+.plan.studio .badge{background:var(--indigo);color:#fff}
+.plan h3{margin:0;font:700 1.3rem Georgia,serif}
+.price{font:700 2.1rem Georgia,serif;margin:6px 0}.price small{font:600 .9rem "Trebuchet MS",sans-serif;color:var(--mute)}
+.plan ul{padding-left:20px;margin:10px 0 14px}.plan li{margin:4px 0}
+.badge{position:absolute;top:14px;right:14px;background:var(--amber);color:#1b2340;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.meter{font-size:.82rem;color:var(--mute);margin-bottom:8px}.mb{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:3px}.mb i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.stat.pb{cursor:pointer;color:#fff;font:inherit;text-align:left}
+.stat.pb:hover{background:rgba(255,255,255,.28)}
+@media(max-width:520px){form{grid-template-columns:1fr}header h1{font-size:1.4rem}.cmp .big{height:160px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><svg class="art" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#e53935"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcc80"/><stop offset="1" stop-color="#fb8c00"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff59d"/><stop offset="1" stop-color="#fdd835"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#43a047"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80deea"/><stop offset="1" stop-color="#00acc1"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#1e88e5"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b39ddb"/><stop offset="1" stop-color="#7e57c2"/></linearGradient><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e7d3"/><stop offset="1" stop-color="#d8c3a5"/></linearGradient><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs><g opacity=".9"><g transform="translate(70 127) rotate(-28)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g0)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(175 119) rotate(-21)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g1)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(280 111) rotate(-14)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g2)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(385 103) rotate(-7)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g3)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(490 95) rotate(0)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g4)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(595 103) rotate(7)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g5)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(700 111) rotate(14)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g6)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(805 119) rotate(21)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g7)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(910 127) rotate(28)"><path d="M-26 70V-6C-26-38 26-38 26-6V70Z" fill="url(#g8)"/><path d="M-15 62V-4C-15-20-9-26-5-28" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="40" r="4" fill="#fff" opacity=".7"/><circle cx="930" cy="48" r="5" fill="#fff" opacity=".7"/><circle cx="500" cy="22" r="3" fill="#fff" opacity=".6"/><circle cx="820" cy="26" r="3" fill="#fff" opacity=".6"/></g></svg><div class="hd"><h1>Nail Dip Catalog</h1><p>Your colors, liquids, and tools in one place.</p><div class="stats" id="stats"></div></div></header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+
+<div id="toast"></div>
+<button id="totop" aria-label="Back to top">&#8593; Top</button>
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const FAMILIES=["Red","Orange","Yellow","Green","Teal","Blue","Purple","Neutral","White","Black","Metallic/Glitter"];
+const TEXTURES=["Glossy","Matte","Shimmer","Glitter","Chrome"];
+const TYPES=["Dip powder","Acrylic","Builder gel","Gel polish","Other"];
+const LIQ_TYPES=["Base","Activator","Top coat","Sealer","Brush saver","Liquid monomer","Other"];
+const ACC=["Buffers","UV lamps","Nail files","E file","Acrylic pens","Tape","Stamp plates","Stampers","Stickers","Orange sticks","Precision tools","Swatch sticks","Cuticle oils","Cuticle remover","Cuticle pusher/clippers"];
+const KEY="nail-dip-catalog-v1";
+/* ===== SUBSCRIPTION SETTINGS: edit these to change plans ===== */
+const BILLING={
+  testMode:true,                       // true = anyone can switch plans for free (for testing with friends). Set to false to launch.
+  prices:{pro:10,studio:20},           // dollars per month
+  paymentLinks:{pro:"",studio:""},     // paste your Stripe Payment Links (https://buy.stripe.com/...) here
+  manageLink:"",                       // optional: your Stripe customer portal link
+  codeHashes:{pro:[],studio:[]}        // activation code fingerprints you add after each sale (see README)
+};
+const LIMITS={
+  free:{colors:25,liquids:10,photos:5,import:false,palettes:false,banner:false},
+  pro:{colors:Infinity,liquids:Infinity,photos:100,import:true,palettes:false,banner:false},
+  studio:{colors:Infinity,liquids:Infinity,photos:Infinity,import:true,palettes:true,banner:true}
+};
+const TIERS=["free","pro","studio"],PLAN_NAME={free:"Free",pro:"Pro",studio:"Studio"};
+const PKEY="nail-dip-plan",TPKEY="nail-dip-testprices";
+let plan="free",localPlan="free",testPrices={};
+try{const p=localStorage.getItem(PKEY);plan=TIERS.includes(p)?p:"free";localPlan=plan;testPrices=JSON.parse(localStorage.getItem(TPKEY)||"{}")||{}}catch(e){}
+const lim=()=>LIMITS[plan];
+const price=t=>BILLING.testMode&&testPrices[t]!==undefined?testPrices[t]:BILLING.prices[t];
+function setPlan(p){localPlan=p;try{localStorage.setItem(PKEY,p)}catch(e){}applyPlan()}
+const CKEY="nail-dip-code";
+function codeOk(){try{const r=JSON.parse(localStorage.getItem(CKEY));return!!(r&&r.tier===localPlan&&(BILLING.codeHashes[r.tier]||[]).includes(r.hash))}catch(e){return false}}
+function applyPlan(){const r=t=>TIERS.indexOf(t);const base=BILLING.testMode||codeOk()?localPlan:"free";plan=(!BILLING.testMode&&session&&cloudTier&&r(cloudTier)>r(base))?cloudTier:base}
+
+/* ===== ACCOUNTS (optional): paste your Supabase project values here, see README ===== */
+const CLOUD={url:"",anonKey:""};
+const cloudOn=()=>!!(CLOUD.url&&CLOUD.anonKey);
+const SKEY="nail-dip-session";
+let session=null,cloudTier=null,syncT=null;
+try{session=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+function setSession(b,keepUser){
+  session={access_token:b.access_token,refresh_token:b.refresh_token,expires_at:b.expires_at||Math.floor(Date.now()/1000)+(b.expires_in||3600),user:b.user?{id:b.user.id,email:b.user.email}:(keepUser||null)};
+  try{localStorage.setItem(SKEY,JSON.stringify(session))}catch(e){}
+}
+function dropSession(){session=null;cloudTier=null;try{localStorage.removeItem(SKEY)}catch(e){}applyPlan()}
+async function api(path,opts,auth){
+  opts=opts||{};const h=Object.assign({apikey:CLOUD.anonKey,"Content-Type":"application/json"},opts.headers||{});
+  if(auth!==false&&session){await ensureFresh();if(!session)throw new Error("Your session ended. Please sign in again.");h.Authorization="Bearer "+session.access_token}else h.Authorization="Bearer "+CLOUD.anonKey;
+  const r=await fetch(CLOUD.url.replace(/\/$/,"")+path,Object.assign({},opts,{headers:h}));
+  let body=null;try{body=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((body&&(body.msg||body.error_description||body.message||body.error))||"Request failed ("+r.status+")");
+  return body;
+}
+async function ensureFresh(){
+  if(!session||session.expires_at*1000>Date.now()+60000)return;
+  try{const b=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:session.refresh_token})},false);setSession(b,session.user)}
+  catch(e){dropSession()}
+}
+const nowTxt=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+async function pullTier(){const r=await api("/rest/v1/subscriptions?select=tier&user_id=eq."+session.user.id);cloudTier=r&&r[0]&&TIERS.includes(r[0].tier)?r[0].tier:null;applyPlan()}
+async function push(){
+  ui.sync="Syncing...";
+  await api("/rest/v1/catalogs?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:session.user.id,data:db,updated_at:new Date().toISOString()})});
+  ui.sync="Synced at "+nowTxt();
+}
+function scheduleSync(){
+  if(!session||!cloudOn())return;clearTimeout(syncT);ui.sync="Waiting to sync...";
+  syncT=setTimeout(async()=>{try{await push()}catch(e){ui.sync="Could not sync ("+e.message+"). Changes are saved on this device and will upload on your next change."}if(ui.tab==="account")render()},2000);
+}
+const pristine=()=>db.colors.every(x=>x.ex)&&db.liquids.every(x=>x.ex)&&!(db.palettes||[]).length&&!db.banner;
+function loadCloud(d){db=d;db.palettes=db.palettes||[];db.colors=db.colors||[];db.liquids=db.liquids||[];db.acc=db.acc||[];cur=JSON.stringify(db);undoStack.length=0;try{localStorage.setItem(KEY,cur)}catch(e){}}
+async function afterSignIn(){
+  await pullTier();
+  const rows=await api("/rest/v1/catalogs?select=data&user_id=eq."+session.user.id);
+  if(rows&&rows[0]&&rows[0].data&&rows[0].data.colors){
+    if(pristine()||confirm("Your account already has a saved catalog.\n\nOK: load it onto this device (replaces what is here).\nCancel: keep this device's catalog and upload it to your account instead."))loadCloud(rows[0].data);
+    else await push();
+  }else await push();
+  ui.sync="Synced at "+nowTxt();
+}
+async function authSubmit(mode){
+  const email=($("#em").value||"").trim(),pw=$("#pw").value||"";
+  ui.lastEmail=email;
+  if(!email||(mode!=="recover"&&pw.length<6)){ui.amsg=mode==="recover"?"Enter your email first.":"Enter your email and a password of at least 6 characters.";render();return}
+  ui.amsg="Working...";render();
+  try{
+    if(mode==="recover"){await api("/auth/v1/recover",{method:"POST",body:JSON.stringify({email})},false);ui.amsg="If that email has an account, a reset link is on its way."}
+    else if(mode==="up"){const b=await api("/auth/v1/signup",{method:"POST",body:JSON.stringify({email,password:pw})},false);
+      if(b&&b.access_token){setSession(b);await afterSignIn();ui.amsg=""}else ui.amsg="Almost done. Check your email and tap the confirmation link, then sign in."}
+    else{const b=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password:pw})},false);setSession(b);await afterSignIn();ui.amsg=""}
+  }catch(e){ui.amsg=e.message}
+  render();
+}
+async function signOut(clear){
+  if(clear){if(!confirm("Sign out and remove this catalog from this device? Your account keeps its saved copy."))return;
+    try{clearTimeout(syncT);await push()}catch(e){if(!confirm("Your latest changes could not be uploaded. Clear this device anyway?"))return}}
+  try{await api("/auth/v1/logout",{method:"POST"})}catch(e){}
+  dropSession();ui.sync="";
+  if(clear){db={colors:[],liquids:[],acc:[],palettes:[]};cur=JSON.stringify(db);undoStack.length=0;try{localStorage.setItem(KEY,cur)}catch(e){}setPlan("free")}
+  render();
+}
+async function cloudInit(){
+  if(!cloudOn())return;
+  try{
+    const h=new URLSearchParams(location.hash.slice(1));
+    if(h.get("access_token")){
+      setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")||3600});
+      const u=await api("/auth/v1/user");session.user={id:u.id,email:u.email};localStorage.setItem(SKEY,JSON.stringify(session));
+      history.replaceState(null,"",location.pathname+location.search);
+      ui.tab="account";if(h.get("type")==="recovery")ui.recovery=true;else await afterSignIn();
+    }else if(session){await pullTier();ui.sync="Signed in"}
+  }catch(e){ui.sync="Offline. Changes are saved on this device."}
+  render();
+}
+
+const used=k=>db[k].filter(x=>!x.ex).length;
+const photosUsed=()=>db.colors.filter(x=>!x.ex&&x.photo).length;
+function gate(kind){
+  if(used(kind)<lim()[kind])return true;
+  ui.tab="plans";ui.pmsg=`The ${PLAN_NAME[plan]} plan holds ${LIMITS[plan][kind]} ${kind==="colors"?"colors (owned and wishlist)":"liquids"}. Upgrade for more.`;render();return false;
+}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t.trim().toUpperCase()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function newCode(){const al="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(8));const p=i=>[...r.slice(i,i+4)].map(x=>al[x%al.length]).join("");return"NAIL-"+p(0)+"-"+p(4)}
+let db=load();
+let cur=JSON.stringify(db),tt;const undoStack=[];
+let ui={tab:"colors",q:"",fam:"",tex:"",brand:"",show:"all",details:true,cmpA:"",cmpB:""};
+const TABS=[["colors","Colors"],["wish","Wishlist"],["liquids","Liquids"],["acc","Accessories"],["palettes","Palettes"],["compare","Compare"],["import","Import"],["plans","Plans"],["account","Account"],["data","Backup"]];
+const TABCOL={colors:"#0f9d8f",wish:"#f5a623",liquids:"#3a6ff0",acc:"#2fb36a",compare:"#5b3fd6",import:"#0b7285",plans:"#d9480f",account:"#087f5b",palettes:"#7048e8",data:"#66708f"};
+const FAMCOL={Red:"#e53935",Orange:"#fb8c00",Yellow:"#fdd835",Green:"#43a047",Teal:"#00acc1",Blue:"#1e88e5",Purple:"#7e57c2",Neutral:"#a1887f",White:"#e0e0e0",Black:"#212121","Metallic/Glitter":"#c9a227"};
+
+function sample(){
+  const c=(id,name,number,hex,family,texture,extra)=>Object.assign({id,name,brand:"Example Brand",number,hex,family,texture,type:"Dip powder",size:"1 oz",ex:true},extra);
+  return{colors:[
+   c("ex1","Ocean Glass","101","#1e88e5","Blue","Glossy",{bought:"2026-10-12",used:true,lastUsed:"2026-11-20",rating:"like",notes:"Looks great over a white base."}),
+   c("ex2","Mint Chip","114","#7fd8b0","Green","Matte",{bought:"2026-09-03",used:true,lastUsed:"2026-10-02"}),
+   c("ex3","Sandstone","120","#d8c3a5","Neutral","Matte",{bought:"2026-08-18",rating:"like"}),
+   c("ex4","Midnight Plum","131","#3b1e5e","Purple","Shimmer",{size:"0.5 oz",custom:"about 0.25 oz (shared by a friend)",bought:"2026-11-01"}),
+   c("ex5","Gold Rush","Limited","#d4af37","Metallic/Glitter","Glitter",{retired:true,released:"2025-12-01",bought:"2026-01-15",notes:"Holiday collection, sold out."}),
+   c("ex6","Cherry Red","108","#c62828","Red","Glossy",{wish:true}),
+   c("ex7","Lemon Drop","142","#fdd835","Yellow","Glossy",{wish:true,released:"2026-11-28"})],
+  liquids:[
+   {id:"exl1",ex:true,name:"Smooth Base",company:"Example Brand",type:"Base",size:"0.5 oz",price:"12",tried:"yes",use:"Easy to use",tint:"No",smell:"Mild",peel:"Peels off clean in about 3 weeks, 2 layers"},
+   {id:"exl2",ex:true,name:"Glass Top Coat",company:"Example Brand",type:"Top coat",size:"0.5 oz",price:"14",tried:"no",use:"Professional",tint:"A little",smell:"Strong",peel:""}],
+  acc:[{k:"Buffers",q:3,n:"Example: 4-way blocks",ex:true},{k:"UV lamps",q:1,n:"Example: 48W",ex:true},{k:"Nail files",q:6,n:"Example: 180 grit",ex:true},{k:"Cuticle oils",q:2,n:"Example: jojoba",ex:true}],seeded:1};
+}
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!d||!d.colors)d=sample();d.palettes=d.palettes||[];return d}
+const hasEx=()=>db.colors.some(x=>x.ex)||db.liquids.some(x=>x.ex)||db.acc.some(x=>x.ex);
+const exBtn=()=>hasEx()?'<button class="b alt" id="clrex">Clear examples</button>':"";
+function clearEx(){if(!confirm("Remove all example colors, liquids, and accessories? Your own entries stay."))return;
+  db.colors=db.colors.filter(x=>!x.ex);db.liquids=db.liquids.filter(x=>!x.ex);db.acc=db.acc.filter(x=>!x.ex);save();render();toast("Examples cleared")}
+function save(){const str=JSON.stringify(db),changed=str!==cur;if(changed){undoStack.push(cur);if(undoStack.length>15)undoStack.shift();cur=str}
+  try{localStorage.setItem(KEY,str)}catch(e){alert("Storage is full. Back up your data, then remove some photos.")}
+  if(changed)scheduleSync()}
+function undo(){if(!undoStack.length)return;const prev=undoStack.pop();db=JSON.parse(prev);cur=prev;try{localStorage.setItem(KEY,prev)}catch(e){}scheduleSync();hideToast();render()}
+function hideToast(){clearTimeout(tt);$("#toast").classList.remove("on")}
+function toast(msg){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span><button id="tu">Undo</button>`;t.classList.add("on");$("#tu").onclick=undo;clearTimeout(tt);tt=setTimeout(hideToast,8000)}
+window.addEventListener("scroll",()=>{document.getElementById("totop").classList.toggle("on",window.scrollY>500)},{passive:true});
+document.getElementById("totop").onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function familyOf(hex){
+  const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/510,d=mx-mn;
+  if(l>.92)return"White";if(l<.1)return"Black";
+  const s=d===0?0:d/(255-Math.abs(mx+mn-255));
+  if(s<.15)return"Neutral";
+  let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h=(h*60+360)%360;
+  if(h<15||h>=330)return"Red";if(h<45)return"Orange";if(h<70)return"Yellow";if(h<160)return"Green";if(h<195)return"Teal";if(h<255)return"Blue";return"Purple";
+}
+
+function render(){
+  const own=db.colors.filter(c=>!c.wish).length,wl=db.colors.length-own;
+  const sw=db.colors.filter(c=>!c.wish).slice(0,8).map(c=>`<i style="background:${c.hex}"></i>`).join("");
+  $("#stats").innerHTML=`<div class="stat"><b>${own}</b>colors owned</div><div class="stat"><b>${wl}</b>on wishlist</div><div class="stat"><b>${db.liquids.length}</b>liquids</div><button class="stat pb" id="plb"><b>${PLAN_NAME[plan]}</b>plan</button><button class="stat pb" id="acb"><b>${session?"Signed in":"Guest"}</b>account</button>`+(sw?`<div class="dots" style="margin:0 0 0 4px;align-self:center">${sw}</div>`:"")+`<button class="undo" id="undo" ${undoStack.length?"":"disabled"}>↶ Undo</button>`;
+  $("#undo").onclick=undo;$("#plb").onclick=()=>{ui.tab="plans";render()};$("#acb").onclick=()=>{ui.tab="account";render()};
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button style="--tc:${TABCOL[k]}" class="${ui.tab===k?"on":""}" data-t="${k}">${l}${k==="wish"?" ("+db.colors.filter(c=>c.wish).length+")":""}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ui.tab=b.dataset.t;render()});
+  document.querySelector("header").classList.toggle("ph",!!db.banner);document.querySelector("header").style.setProperty("--bn",db.banner?`url(${db.banner})`:"none");
+  const m=$("#main");
+  ({colors:()=>colorsView(m,false),wish:()=>colorsView(m,true),liquids:liquidsView,acc:accView,compare:compareView,import:importView,plans:plansView,account:accountView,palettes:palettesView,data:dataView})[ui.tab](m);
+  const xb=$("#clrex");if(xb)xb.onclick=clearEx;
+}
+
+/* ---------- COLORS ---------- */
+function colorsView(m,wishOnly){
+  let list=db.colors.filter(c=>!!c.wish===wishOnly);
+  const brands=[...new Set(db.colors.map(c=>c.brand).filter(Boolean))].sort();
+  const q=ui.q.toLowerCase();
+  list=list.filter(c=>(!q||[c.name,c.brand,c.number,c.notes].join(" ").toLowerCase().includes(q))&&(!ui.fam||c.family===ui.fam)&&(!ui.tex||c.texture===ui.tex)&&(!ui.brand||c.brand===ui.brand)&&(ui.show==="all"||wishOnly||(ui.show==="used"?c.used:!c.used)));
+  m.innerHTML=`<div class="bar">
+    <input type="search" id="q" placeholder="Search name, brand, number" value="${esc(ui.q)}">
+    <select id="fam"><option value="">All families</option>${FAMILIES.map(f=>`<option ${ui.fam===f?"selected":""}>${f}</option>`).join("")}</select>
+    <select id="tex"><option value="">All textures</option>${TEXTURES.map(f=>`<option ${ui.tex===f?"selected":""}>${f}</option>`).join("")}</select>
+    <select id="brand"><option value="">All brands</option>${brands.map(f=>`<option ${ui.brand===f?"selected":""}>${esc(f)}</option>`).join("")}</select>
+    ${wishOnly?"":`<select id="show"><option value="all">Used and unused</option><option value="used" ${ui.show==="used"?"selected":""}>Used</option><option value="unused" ${ui.show==="unused"?"selected":""}>Unused</option></select>`}
+    ${(ui.q||ui.fam||ui.tex||ui.brand||(!wishOnly&&ui.show!=="all"))?'<button class="b alt" id="clrf">Clear filters</button>':""}
+    <label class="sw row"><input type="checkbox" id="det" ${ui.details?"checked":""}> Show details</label>
+    ${exBtn()}<button class="b" id="add">${wishOnly?"Add to wishlist":"Add color"}</button></div>
+    <p class="meta">${list.length} ${wishOnly?"wishlist color(s)":"color(s)"}${wishOnly?"":" · "+db.colors.filter(c=>!c.wish).length+" owned in total"}</p>
+    <div class="grid">${list.map(cardHtml).join("")||`<div class="empty full"><div class="em"><i style="background:#0f9d8f"></i><i style="background:#3a6ff0"></i><i style="background:#5b3fd6"></i><i style="background:#f5a623"></i><i style="background:#2fb36a"></i></div>${wishOnly?"No wishlist colors yet. Add one, or tap the heart on any color.":"No colors yet. Tap Add color to log your first dip."}</div>`}</div>`;
+  $("#q").oninput=e=>{ui.q=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+  for(const id of["fam","tex","brand","show"]){const el=$("#"+id);if(el)el.onchange=e=>{ui[id]=e.target.value;render()}}
+  $("#det").onchange=e=>{ui.details=e.target.checked;render()};
+  if($("#clrf"))$("#clrf").onclick=()=>{ui.q="";ui.fam="";ui.tex="";ui.brand="";ui.show="all";render()};
+  $("#add").onclick=()=>{if(gate("colors"))colorForm(null,wishOnly)};
+  m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>cardAction(b.dataset.a,b.dataset.id));
+}
+function cardHtml(c){
+  const bg=c.photo?`background-image:url(${c.photo});background-color:${c.hex}`:`background:${c.hex||"#ccc"}`;
+  const d=ui.details?`<div class="dl">${[["Size",c.size],["Shared size",c.custom],["Type",c.type],["Bought",c.bought],["Last used",c.lastUsed],["Released",c.released]].filter(x=>x[1]).map(x=>`<span>${x[0]}:</span> ${esc(x[1])}`).join("<br>")}</div>`:"";
+  return`<div class="card" style="--c:${c.hex||"#0f9d8f"}"><div class="chip ${c.texture==="Matte"?"matte":""}" style="${bg}">${c.retired?'<span class="tag">Retired / special</span>':""}${c.ex?'<span class="exb">Example</span>':""}</div>
+  <div class="body"><h3>${esc(c.name)}</h3><div class="meta">${esc([c.brand,c.number&&"#"+c.number].filter(Boolean).join(" · "))}</div>
+  <div class="pills">${c.family?`<span class="pill" style="--pc:${FAMCOL[c.family]||"#888"}"><i></i>${esc(c.family)}</span>`:""}${c.texture?`<span class="pill">${esc(c.texture)}</span>`:""}${c.type?`<span class="pill">${esc(c.type)}</span>`:""}</div>${d}${c.notes&&ui.details?`<div class="dl">${esc(c.notes)}</div>`:""}</div>
+  <div class="act"><button data-a="like" data-id="${c.id}" class="k-like ${c.rating==="like"?"on":""}" aria-label="Like">Like</button>
+  <button data-a="dislike" data-id="${c.id}" class="k-dislike ${c.rating==="dislike"?"on":""}" aria-label="Dislike">Dislike</button>
+  <button data-a="used" data-id="${c.id}" class="k-used ${c.used?"on":""}">${c.used?"Used":"Unused"}</button>
+  <button data-a="wish" data-id="${c.id}">${c.wish?"I own it":"Wishlist"}</button>
+  <button data-a="edit" data-id="${c.id}">Edit</button><button data-a="remove" data-id="${c.id}" class="rm">Remove</button></div></div>`;
+}
+function cardAction(a,id){
+  const c=db.colors.find(x=>x.id===id);if(!c)return;
+  if(a==="remove"){db.colors=db.colors.filter(x=>x.id!==id);save();render();toast('Removed "'+c.name+'"');return}
+  if(a==="like")c.rating=c.rating==="like"?"":"like";
+  if(a==="dislike")c.rating=c.rating==="dislike"?"":"dislike";
+  if(a==="used"){c.used=!c.used;if(c.used)c.lastUsed=new Date().toISOString().slice(0,10)}
+  if(a==="wish"){c.wish=!c.wish;if(!c.wish&&!c.bought)c.bought=new Date().toISOString().slice(0,10)}
+  if(a==="edit")return colorForm(c,c.wish);
+  save();render();
+}
+function colorForm(c,wish){
+  const isNew=!c;c=c||{id:uid(),hex:"#1f7a7a",wish:!!wish,family:"",texture:"Glossy",type:"Dip powder"};
+  const o=(arr,v)=>arr.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("");
+  const f=$("#frm");
+  f.innerHTML=`<h2>${isNew?"Add":"Edit"} color</h2>
+  <label class="full">Color name<input name="name" required value="${esc(c.name)}"></label>
+  <div class="warn" id="warn"></div>
+  <label>Brand / company<input name="brand" value="${esc(c.brand)}"></label>
+  <label>Color number<input name="number" value="${esc(c.number)}"></label>
+  <label>Color picker<input type="color" name="hex" value="${c.hex}"></label>
+  <label>Color family<select name="family"><option value="">Auto from color</option>${o(FAMILIES,c.family)}</select></label>
+  <label>Texture<select name="texture">${o(TEXTURES,c.texture)}</select></label>
+  <label>Type<select name="type">${o(TYPES,c.type)}</select></label>
+  <label>Size purchased<input name="size" placeholder="e.g. 1 oz" value="${esc(c.size)}"></label>
+  <label>Size received (shared, estimate)<input name="custom" placeholder="e.g. about 0.25 oz" value="${esc(c.custom)}"></label>
+  <label>Purchase date<input type="date" name="bought" value="${esc(c.bought)}"></label>
+  <label>Last used<input type="date" name="lastUsed" value="${esc(c.lastUsed)}"></label>
+  <label>Release date<input type="date" name="released" value="${esc(c.released)}"></label>
+  <label class="row"><input type="checkbox" name="retired" ${c.retired?"checked":""}> Retired or special collection</label>
+  <label class="full">Photo<input type="file" id="ph" accept="image/*"></label>
+  <div class="pv full" id="pv" style="background-image:${c.photo?`url(${c.photo})`:"none"}"></div>
+  <label class="full">Notes<textarea name="notes" rows="2">${esc(c.notes)}</textarea></label>
+  <div class="full" style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+   <span>${isNew?"":'<button type="button" class="b del" id="rm">Delete</button>'}</span>
+   <span><button type="button" class="b alt" id="cx">Cancel</button> <button class="b" id="sv" value="ok">Save color</button></span></div>`;
+  let photo=c.photo||"";
+  $("#ph").onchange=async e=>{const file=e.target.files[0];if(!file)return;
+    if(!c.photo&&photosUsed()>=lim().photos){alert("The "+PLAN_NAME[plan]+" plan holds "+lim().photos+" photos. Upgrade on the Plans tab for more.");$("#ph").value="";return}const r=await shrink(file);photo=r.url;$("#pv").style.backgroundImage=`url(${photo})`;if(isNew||confirm("Set the color from this photo?"))f.hex.value=r.avg};
+  f.name.oninput=()=>{const n=norm(f.name.value);const hit=db.colors.find(x=>x.id!==c.id&&n.length>2&&(norm(x.name)===n||norm(x.name).includes(n)||n.includes(norm(x.name))));const w=$("#warn");w.style.display=hit?"block":"none";if(hit)w.textContent=`Similar color already in your catalog: ${hit.name}${hit.brand?" ("+hit.brand+")":""}.`};
+  $("#cx").onclick=()=>$("#dlg").close();
+  if($("#rm"))$("#rm").onclick=()=>{if(confirm("Delete this color?")){db.colors=db.colors.filter(x=>x.id!==c.id);save();$("#dlg").close();render();toast('Removed "'+c.name+'"')}};
+  f.onsubmit=e=>{
+    const v=new FormData(f);
+    for(const k of["name","brand","number","hex","family","texture","type","size","custom","bought","lastUsed","released","notes"])c[k]=(v.get(k)||"").trim();
+    c.retired=!!v.get("retired");c.photo=photo;c.ex=false;if(!c.family)c.family=familyOf(c.hex);
+    if(isNew)db.colors.unshift(c);save();render();
+  };
+  $("#dlg").showModal();
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,360/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=img.width*s;cv.height=img.height*s;const x=cv.getContext("2d");x.drawImage(img,0,0,cv.width,cv.height);
+  const p=x.getImageData(cv.width*.4|0,cv.height*.4|0,Math.max(1,cv.width*.2|0),Math.max(1,cv.height*.2|0)).data;let r=0,g=0,b=0,n=p.length/4;for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];b+=p[i+2]}
+  const h=v=>Math.round(v/n).toString(16).padStart(2,"0");res({url:cv.toDataURL("image/jpeg",.7),avg:"#"+h(r)+h(g)+h(b)})};img.src=URL.createObjectURL(file)})}
+
+/* ---------- LIQUIDS ---------- */
+function liquidsView(m){
+  m.innerHTML=`<div class="bar">${exBtn()}<button class="b" id="add">Add liquid</button></div>
+  ${db.liquids.length?`<table class="tbl"><tr><th>Liquid</th><th>Details</th><th></th></tr>${db.liquids.map(l=>`<tr><td><b>${esc(l.name)}</b>${l.ex?' <span class="pill" style="background:var(--amber);color:#1b2340">Example</span>':""}<br><span class="meta">${esc([l.company,l.type,l.size].filter(Boolean).join(" · "))}</span></td>
+  <td class="meta">${[l.price&&"$"+esc(l.price),l.tried==="yes"?"Tried":"Not tried yet",l.use,l.tint&&"Tint: "+l.tint,l.smell&&"Smell: "+esc(l.smell),l.peel&&"Peel base: "+esc(l.peel)].filter(Boolean).join("<br>")}</td>
+  <td style="white-space:nowrap"><button class="b alt" data-e="${l.id}">Edit</button> <button class="b del" data-r="${l.id}">Remove</button></td></tr>`).join("")}</table>`:`<div class="empty"><div class="em"><i style="background:#3a6ff0"></i><i style="background:#0f9d8f"></i><i style="background:#f5a623"></i></div>No liquids yet. Add your bases, activators, and top coats.</div>`}`;
+  $("#add").onclick=()=>{if(gate("liquids"))liquidForm(null)};
+  m.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>liquidForm(db.liquids.find(x=>x.id===b.dataset.e)));
+  m.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const l=db.liquids.find(x=>x.id===b.dataset.r);db.liquids=db.liquids.filter(x=>x.id!==b.dataset.r);save();render();toast('Removed "'+l.name+'"')});
+}
+function liquidForm(l){
+  const isNew=!l;l=l||{id:uid(),type:"Base",tried:"no",use:"Easy to use",tint:"No"};
+  const o=(a,v)=>a.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("");
+  const f=$("#frm");
+  f.innerHTML=`<h2>${isNew?"Add":"Edit"} liquid</h2>
+  <label class="full">Product name<input name="name" required value="${esc(l.name)}"></label>
+  <label>Company<input name="company" value="${esc(l.company)}"></label>
+  <label>Size<input name="size" value="${esc(l.size)}"></label>
+  <label>Type of liquid<select name="type">${o(LIQ_TYPES,l.type)}</select></label>
+  <label>Price<input name="price" inputmode="decimal" value="${esc(l.price)}"></label>
+  <label>Have you tried it?<select name="tried">${o(["yes","no"],l.tried)}</select></label>
+  <label>Ease of use<select name="use">${o(["Easy to use","Professional","Hard to use"],l.use)}</select></label>
+  <label>Does it tint a color?<select name="tint">${o(["No","Yes","A little"],l.tint)}</select></label>
+  <label>Smell<input name="smell" value="${esc(l.smell)}"></label>
+  <label class="full">Peel base: how long it lasted, how many layers<input name="peel" value="${esc(l.peel)}"></label>
+  <div class="full" style="display:flex;gap:8px;justify-content:space-between"><span>${isNew?"":'<button type="button" class="b del" id="rm">Delete</button>'}</span>
+  <span><button type="button" class="b alt" id="cx">Cancel</button> <button class="b">Save liquid</button></span></div>`;
+  $("#cx").onclick=()=>$("#dlg").close();
+  if($("#rm"))$("#rm").onclick=()=>{if(confirm("Delete this liquid?")){db.liquids=db.liquids.filter(x=>x.id!==l.id);save();$("#dlg").close();render();toast('Removed "'+l.name+'"')}};
+  f.onsubmit=()=>{const v=new FormData(f);for(const k of["name","company","size","type","price","tried","use","tint","smell","peel"])l[k]=(v.get(k)||"").trim();l.ex=false;if(isNew)db.liquids.unshift(l);save();render()};
+  $("#dlg").showModal();
+}
+
+/* ---------- ACCESSORIES ---------- */
+function accView(m){
+  m.innerHTML=`<div class="bar"><span class="meta">Set how many of each tool you own. Add a note for brand or condition.</span>${exBtn()}</div>
+  <table class="tbl"><tr><th>Item</th><th>Qty</th><th>Note</th><th></th></tr>${ACC.concat(db.acc.filter(r=>!ACC.includes(r.k)).map(r=>r.k)).map(a=>{const r=db.acc.find(x=>x.k===a)||{q:0,n:""};return`<tr><td>${a}</td>
+  <td><input type="number" min="0" style="width:70px" data-q="${esc(a)}" value="${r.q}"></td><td><input style="width:100%" data-n="${esc(a)}" value="${esc(r.n)}"></td><td>${r.q||r.n?`<button class="b del" data-rm="${esc(a)}">Remove</button>`:""}</td></tr>`}).join("")}</table>`;
+  const upd=(k,f,v)=>{let r=db.acc.find(x=>x.k===k);if(!r){r={k,q:0,n:""};db.acc.push(r)}r[f]=v;r.ex=false;save()};
+  m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const k=b.dataset.rm;db.acc=db.acc.filter(r=>r.k!==k);save();render();toast('Removed "'+k+'"')});
+  m.querySelectorAll("[data-q]").forEach(i=>i.onchange=()=>upd(i.dataset.q,"q",+i.value||0));
+  m.querySelectorAll("[data-n]").forEach(i=>i.onchange=()=>upd(i.dataset.n,"n",i.value));
+}
+
+/* ---------- COMPARE ---------- */
+function compareView(m){
+  const opts=sel=>`<option value="">Pick a color</option>`+db.colors.map(c=>`<option value="${c.id}" ${sel===c.id?"selected":""}>${esc(c.name)}${c.brand?" ("+esc(c.brand)+")":""}</option>`).join("");
+  const bg=id=>{const c=db.colors.find(x=>x.id===id);return c?(c.photo?`background-image:url(${c.photo});background-color:${c.hex}`:`background:${c.hex}`):"background:var(--line)"};
+  m.innerHTML=`<p class="meta">Put two colors side by side to see how close they are.</p>
+  <div class="cmp"><div><select id="a" style="width:100%">${opts(ui.cmpA)}</select><div class="big" style="${bg(ui.cmpA)};margin-top:8px"></div></div>
+  <div><select id="b" style="width:100%">${opts(ui.cmpB)}</select><div class="big" style="${bg(ui.cmpB)};margin-top:8px"></div></div></div>`;
+  $("#a").onchange=e=>{ui.cmpA=e.target.value;render()};$("#b").onchange=e=>{ui.cmpB=e.target.value;render()};
+}
+
+
+/* ---------- IMPORT FROM SPREADSHEET ---------- */
+const CLS=["Name","Brand","Number","Hex","Family","Texture","Type","Size","Shared size","Purchase date","Last used","Release date","Retired","Used","Rating","Notes"];
+const IMP={
+  colors:{label:"Colors",cols:CLS},
+  wish:{label:"Wishlist",cols:CLS},
+  liquids:{label:"Liquids",cols:["Name","Company","Type","Size","Price","Tried","Ease of use","Tint","Smell","Peel base notes"]},
+  acc:{label:"Accessories",cols:["Item","Quantity","Note"]}
+};
+const AL={
+  name:["name","colorname","color","shade","product","productname","liquid"],brand:["brand","vendor","company"],number:["number","colornumber","no","code","sku"],
+  hex:["hex","hexcode","colorhex"],family:["family","colorfamily"],texture:["texture","finish"],type:["type"],size:["size","sizepurchased"],
+  custom:["sharedsize","customsize","sizereceived"],bought:["purchasedate","bought","datepurchased"],lastUsed:["lastused","lastuseddate"],
+  released:["releasedate","released"],retired:["retired","special","retiredspecial"],used:["used"],rating:["rating","like"],notes:["notes","note"],
+  company:["company","brand"],price:["price","cost"],tried:["tried","triedit"],use:["easeofuse","ease","use","difficulty"],tint:["tint","tints"],smell:["smell","scent"],
+  peel:["peelbasenotes","peelbase","peel"],item:["item","accessory","name"],qty:["quantity","qty","count"],note:["note","notes"]
+};
+const nk=k=>String(k).toLowerCase().replace(/[^a-z0-9]/g,"");
+const pad=n=>String(n).padStart(2,"0");
+function dateStr(v){
+  if(Object.prototype.toString.call(v)==="[object Date]"&&!isNaN(v)){const d=new Date(v.getTime()+43200000);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  if(/^\d{5}$/.test(String(v).trim()))v=+v;
+  if(typeof v==="number"&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*86400000));return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
+  const t=String(v).trim();let m;
+  if(/^\d{4}-\d{2}-\d{2}/.test(t))return t.slice(0,10);
+  if(m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))return m[3]+"-"+pad(m[1])+"-"+pad(m[2]);
+  return "";
+}
+const yes=v=>/^(y|yes|true|1|x|used)/i.test(String(v).trim());
+const fromList=(v,list)=>{const t=String(v).trim().toLowerCase();return list.find(x=>x.toLowerCase()===t)||""};
+function fixHex(v){let t=String(v).trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(t))t=t.split("").map(c=>c+c).join("");return /^[0-9a-f]{6}$/i.test(t)?"#"+t.toLowerCase():""}
+
+async function doImport(t,file){
+  if(!lim().import)return"Spreadsheet import is a Pro feature. See the Plans tab.";
+  if(typeof XLSX==="undefined")return"The spreadsheet reader could not load. Check your internet connection, then reload the page.";
+  let rows;
+  try{const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}
+  catch(e){return"That file could not be read. Use an .xlsx, .xls, or .csv file."}
+  if(!rows.length)return"The first sheet has no rows. Put your headers in row 1 and your items below them.";
+  let added=0,dup=0,blank=0;const nameKey=t==="acc"?"item":"name";
+  for(const row of rows){
+    const r={};for(const k in row)r[nk(k)]=row[k];
+    const g=f=>{for(const a of AL[f]){if(r[a]!==undefined&&String(r[a]).trim()!=="")return r[a]}return""};
+    const tx=f=>{const v=g(f);return Object.prototype.toString.call(v)==="[object Date]"?dateStr(v):String(v).trim()};
+    if(!tx(nameKey)){blank++;continue}
+    if(t==="acc"){
+      const nm=tx("item"),k=ACC.find(a=>a.toLowerCase()===nm.toLowerCase())||nm;
+      const q=parseInt(g("qty"),10),rec=db.acc.find(x=>x.k===k)||(db.acc.push({k,q:0,n:""}),db.acc[db.acc.length-1]);
+      rec.q=isNaN(q)?1:q;rec.n=tx("note");rec.ex=false;added++;continue;
+    }
+    if(t==="liquids"){
+      const nm=tx("name"),co=tx("company");
+      if(db.liquids.some(x=>norm(x.name)===norm(nm)&&norm(x.company||"")===norm(co))){dup++;continue}
+      const use=tx("use").toLowerCase(),tint=tx("tint").toLowerCase();
+      db.liquids.push({id:uid(),name:nm,company:co,type:fromList(tx("type"),LIQ_TYPES)||"Other",size:tx("size"),price:tx("price").replace(/[^0-9.]/g,""),
+        tried:yes(g("tried"))?"yes":"no",use:/hard/.test(use)?"Hard to use":/pro/.test(use)?"Professional":"Easy to use",
+        tint:/little|slight/.test(tint)?"A little":/^(y|yes|true)/.test(tint)?"Yes":"No",smell:tx("smell"),peel:tx("peel"),ex:false});
+      added++;continue;
+    }
+    const nm=tx("name"),br=tx("brand");
+    if(db.colors.some(x=>norm(x.name)===norm(nm)&&norm(x.brand||"")===norm(br))){dup++;continue}
+    let fam=fromList(tx("family"),FAMILIES),hex=fixHex(g("hex"));
+    if(!hex)hex=FAMCOL[fam]||"#9aa6b2";
+    if(!fam)fam=familyOf(hex);
+    const rt=tx("rating").toLowerCase();
+    db.colors.push({id:uid(),name:nm,brand:br,number:tx("number"),hex,family:fam,texture:fromList(tx("texture"),TEXTURES),type:fromList(tx("type"),TYPES)||"Other",
+      size:tx("size"),custom:tx("custom"),bought:dateStr(g("bought")),lastUsed:dateStr(g("lastUsed")),released:dateStr(g("released")),
+      retired:yes(g("retired")),used:yes(g("used")),rating:/dislike/.test(rt)?"dislike":/like/.test(rt)?"like":"",notes:tx("notes"),wish:t==="wish",ex:false});
+    added++;
+  }
+  save();
+  if(!added&&blank===rows.length)return"No rows were added. Make sure row 1 has a \""+(t==="acc"?"Item":"Name")+"\" column. The template download shows the headers.";
+  return"Added "+added+" row"+(added===1?"":"s")+" to "+IMP[t].label+(dup?". Skipped "+dup+" that already exist":"")+(blank?". Skipped "+blank+" with no name":"")+".";
+}
+function importView(m){
+  if(!lim().import){m.innerHTML=`<div class="empty"><div class="em"><i style="background:#0b7285"></i><i style="background:#d9480f"></i><i style="background:#f5a623"></i></div><b>Spreadsheet import is part of the Pro plan.</b><p>Upgrade to add hundreds of colors, liquids, and accessories from an Excel file.</p><button class="b" id="up">See Pro plan</button></div>`;$("#up").onclick=()=>{ui.tab="plans";render()};return}
+  ui.itgt=ui.itgt||"colors";
+  m.innerHTML=`<p>Add many items at once from an Excel file. Pick where the rows should go, download the template if you want the right headers, fill it in, and upload it.</p>
+  <div class="bar"><label>Add rows to<select id="itgt">${Object.entries(IMP).map(([k,v])=>`<option value="${k}" ${ui.itgt===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
+  <button class="b alt" id="itpl">Download template</button><button class="b" id="ifb">Choose spreadsheet</button><input type="file" id="if" accept=".xlsx,.xls,.csv" hidden></div>
+  <p class="meta" id="ires" role="status">${esc(ui.imsg||"")}</p>
+  <p class="meta"><b>Columns for ${IMP[ui.itgt].label}:</b> ${IMP[ui.itgt].cols.join(", ")}. Only the ${ui.itgt==="acc"?"Item":"Name"} column is required, and the order does not matter. Dates work as real Excel dates or as 2026-12-31. Use Yes or blank for Retired and Used, and Like or Dislike for Rating. Rows that match something you already have are skipped${ui.itgt==="acc"?"; accessory quantities are replaced with the numbers in your file":""}. Only the first sheet is read.</p>`;
+  $("#itgt").onchange=e=>{ui.itgt=e.target.value;ui.imsg="";render()};
+  $("#ifb").onclick=()=>$("#if").click();
+  $("#itpl").onclick=()=>{if(typeof XLSX==="undefined"){ui.imsg="The spreadsheet tools could not load. Check your internet connection, then reload the page.";render();return}
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([IMP[ui.itgt].cols]),IMP[ui.itgt].label);XLSX.writeFile(wb,"nail-catalog-"+ui.itgt+"-template.xlsx")};
+  $("#if").onchange=async e=>{const f=e.target.files[0];if(!f)return;ui.imsg=await doImport(ui.itgt,f);render();if(/^Added/.test(ui.imsg))toast(ui.imsg)};
+}
+
+
+/* ---------- PLANS ---------- */
+const TIER_INFO={
+  free:{blurb:"forever",feats:()=>[`Up to ${LIMITS.free.colors} colors (owned and wishlist)`,`Up to ${LIMITS.free.liquids} liquids`,`Up to ${LIMITS.free.photos} color photos`,"Accessories, compare, wishlist, backup"]},
+  pro:{blurb:"/ month",badge:"Most popular",feats:()=>["Unlimited colors and liquids",`Up to ${LIMITS.pro.photos} color photos`,"Spreadsheet import (.xlsx, .xls, .csv)","Everything in Free"]},
+  studio:{blurb:"/ month",badge:"For nail pros",feats:()=>["Unlimited color photos (until your browser storage fills)","Color palettes and combos","Custom banner photo","Everything in Pro"]}
+};
+function plansView(m){
+  const meter=(l,u,max)=>max===Infinity?"":`<div class="meter"><span>${l}: ${u} of ${max}</span><div class="mb"><i style="width:${Math.min(100,u/max*100)}%"></i></div></div>`;
+  const money=v=>v?"$"+(Number.isInteger(v)?v:v.toFixed(2)):"$0";
+  const cards=TIERS.map(t=>{
+    const cur=plan===t,pr=t==="free"?0:price(t),rank=TIERS.indexOf(t),mine=TIERS.indexOf(plan);
+    let btn;
+    if(cur)btn='<button class="b alt" disabled>Your current plan</button>'+(BILLING.manageLink&&t!=="free"?`<p><a href="${esc(BILLING.manageLink)}" target="_blank" rel="noopener">Manage subscription</a></p>`:"");
+    else if(BILLING.testMode)btn=`<button class="b ${rank>mine?"":"alt"}" data-pl="${t}">${rank>mine?"Try "+PLAN_NAME[t]+" (test, no charge)":"Switch to "+PLAN_NAME[t]+" (test)"}</button>`;
+    else if(rank>mine){const pl=BILLING.paymentLinks[t];const href=pl&&session?pl+(pl.includes("?")?"&":"?")+"prefilled_email="+encodeURIComponent(session.user.email)+"&client_reference_id="+encodeURIComponent(session.user.id):pl;
+      btn=cloudOn()&&!session?'<button class="b" data-goacc="1">Sign in to subscribe</button>':pl?`<a class="b" style="display:inline-block;text-decoration:none;text-align:center" href="${esc(href)}" target="_blank" rel="noopener">Subscribe for ${money(pr)}/month</a>`:'<button class="b" disabled>Coming soon</button>'}
+    else btn="";
+    const me=cur?meter("Colors",used("colors"),lim().colors)+meter("Liquids",used("liquids"),lim().liquids)+meter("Photos",photosUsed(),lim().photos):"";
+    return`<div class="plan ${t} ${cur?"cur":""}">${TIER_INFO[t].badge?`<span class="badge">${TIER_INFO[t].badge}</span>`:""}<h3>${PLAN_NAME[t]}</h3>
+      <div class="price">${money(pr)}<small> ${TIER_INFO[t].blurb}</small></div><ul>${TIER_INFO[t].feats().map(f=>`<li>${f}</li>`).join("")}</ul>${me}${btn}</div>`}).join("");
+  m.innerHTML=`${ui.pmsg?`<div class="warn" style="display:block;margin-bottom:12px">${esc(ui.pmsg)}</div>`:""}
+  ${BILLING.testMode?`<div class="warn" style="display:block;margin-bottom:12px"><b>Test mode.</b> Switching plans here is free and no payment is taken. Test prices per month:
+    <label style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;margin-left:8px">Pro $<input type="number" data-tp="pro" min="0" step="0.5" style="width:80px" value="${price("pro")}"></label>
+    <label style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;margin-left:8px">Studio $<input type="number" data-tp="studio" min="0" step="0.5" style="width:80px" value="${price("studio")}"></label></div>`:""}
+  <div class="plans">${cards}</div>
+  ${!BILLING.testMode&&plan!=="studio"?`<div class="bar" style="margin-top:14px"><label>Have an activation or friend code? Enter it here<input id="code" placeholder="NAIL-XXXX-XXXX" style="width:220px"></label><button class="b" id="act">Activate</button></div>`:""}
+  ${!BILLING.testMode&&session?`<div class="bar" style="margin-top:14px"><button class="b alt" id="rp">I have paid: refresh my plan</button><span class="meta">Your plan turns on once the shop confirms your payment.</span></div>`:""}
+  ${BILLING.testMode||location.hash==="#owner"?`<div class="bar" style="margin-top:14px"><button class="b alt" data-gen="pro">Make a Pro code</button><button class="b alt" data-gen="studio">Make a Studio code (full access)</button></div><p class="meta" id="genout"></p>`:""}
+  <p class="meta">Your plan is remembered in this browser. Your catalog stays on your device either way.</p>`;
+  m.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const p=b.dataset.pl;setPlan(p);ui.pmsg=p==="free"?"Switched to the Free plan. Nothing was deleted, but you cannot add more once you are over its limits.":`${PLAN_NAME[p]} is on. Thanks for trying it!`;render()});
+  m.querySelectorAll("[data-tp]").forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(v>=0)testPrices[i.dataset.tp]=v;else delete testPrices[i.dataset.tp];try{localStorage.setItem(TPKEY,JSON.stringify(testPrices))}catch(x){}render()});
+  m.querySelectorAll("[data-goacc]").forEach(b=>b.onclick=()=>{ui.tab="account";render()});
+  if($("#rp"))$("#rp").onclick=async()=>{try{await pullTier();ui.pmsg="Your plan is "+PLAN_NAME[plan]+"."}catch(e){ui.pmsg="Could not check your plan: "+e.message}render()};
+  if($("#act"))$("#act").onclick=async()=>{const h=await sha($("#code").value);const t=["studio","pro"].find(k=>BILLING.codeHashes[k].includes(h));
+    if(t){try{localStorage.setItem(CKEY,JSON.stringify({tier:t,hash:h}))}catch(e){}setPlan(t);ui.pmsg=`${PLAN_NAME[t]} is on. Enjoy!`}else ui.pmsg="That code was not recognized. Check it and try again, or contact the shop.";render()};
+  m.querySelectorAll("[data-gen]").forEach(b=>b.onclick=async()=>{const t=b.dataset.gen,c=newCode(),h=await sha(c);$("#genout").innerHTML=`${PLAN_NAME[t]} code to give the customer: <b>${c}</b><br>Add this to codeHashes.${t} in the page: <code style="word-break:break-all">"${h}"</code>`});
+}
+
+/* ---------- ACCOUNT ---------- */
+function accountView(m){
+  if(!cloudOn()){m.innerHTML=`<div class="empty"><div class="em"><i style="background:#087f5b"></i><i style="background:#3a6ff0"></i><i style="background:#f5a623"></i></div><b>Sign-in is not turned on for this site yet.</b><p>Your catalog is saved on this device. Once accounts are turned on, you can sign in here to keep your catalog on every phone and computer.</p></div>`;return}
+  const msg=ui.amsg?`<div class="warn" style="display:block;margin-bottom:12px">${esc(ui.amsg)}</div>`:"";
+  if(session&&ui.recovery){
+    m.innerHTML=`${msg}<div class="plan cur" style="max-width:460px"><h3>Choose a new password</h3><label>New password<input type="password" id="np" autocomplete="new-password"></label><p><button class="b" id="spw">Save password</button></p></div>`;
+    $("#spw").onclick=async()=>{const p=$("#np").value;if(p.length<6){ui.amsg="Use at least 6 characters.";render();return}
+      try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:p})});ui.recovery=false;ui.amsg="Password updated.";await afterSignIn()}catch(e){ui.amsg=e.message}render()};
+    return;
+  }
+  if(session){
+    m.innerHTML=`${msg}<div class="plan cur" style="max-width:520px"><h3>Signed in</h3><p><b>${esc(session.user.email)}</b></p><p class="meta">${esc(ui.sync||"")}</p><p class="meta">Plan: ${PLAN_NAME[plan]}</p>
+    <div class="bar"><button class="b" id="sn">Sync now</button><button class="b alt" id="rf">Refresh my plan</button></div>
+    <div class="bar"><button class="b alt" id="so">Sign out</button><button class="b del" id="sc">Sign out and clear this device</button></div>
+    <p class="meta">Your catalog saves to your account a couple of seconds after each change. Use Sign out and clear this device on a shared phone or computer.</p></div>`;
+    $("#sn").onclick=async()=>{try{await push()}catch(e){ui.sync="Could not sync ("+e.message+")"}render()};
+    $("#rf").onclick=async()=>{try{await pullTier();ui.amsg="Your plan is "+PLAN_NAME[plan]+"."}catch(e){ui.amsg="Could not check your plan: "+e.message}render()};
+    $("#so").onclick=()=>signOut(false);$("#sc").onclick=()=>signOut(true);
+    return;
+  }
+  m.innerHTML=`${msg}<div class="plan" style="max-width:460px"><h3>Sign in</h3>
+    <p class="meta">You can use the catalog without an account. Sign in to keep your catalog and plan on every device.</p>
+    <label>Email<input type="email" id="em" autocomplete="username" value="${esc(ui.lastEmail||"")}"></label>
+    <label style="margin-top:8px">Password<input type="password" id="pw" autocomplete="current-password"></label>
+    <div class="bar" style="margin-top:12px"><button class="b" id="si">Sign in</button><button class="b alt" id="su">Create account</button></div>
+    <p><a href="#" id="fp">Forgot your password?</a></p></div>`;
+  $("#em").oninput=e=>ui.lastEmail=e.target.value;
+  $("#pw").onkeydown=e=>{if(e.key==="Enter")authSubmit("in")};
+  $("#si").onclick=()=>authSubmit("in");$("#su").onclick=()=>authSubmit("up");
+  $("#fp").onclick=e=>{e.preventDefault();authSubmit("recover")};
+}
+
+/* ---------- PALETTES (Studio) ---------- */
+function palettesView(m){
+  if(!lim().palettes){m.innerHTML=`<div class="empty"><div class="em"><i style="background:#7048e8"></i><i style="background:#3a6ff0"></i><i style="background:#0f9d8f"></i><i style="background:#f5a623"></i></div><b>Color palettes and combos are part of the Studio plan.</b><p>Group colors into named sets, like a wedding look or a fall mani, and see them side by side.</p><button class="b" id="up">See Studio plan</button></div>`;$("#up").onclick=()=>{ui.tab="plans";render()};return}
+  db.palettes=db.palettes||[];
+  const cols=p=>p.colors.map(id=>db.colors.find(c=>c.id===id)).filter(Boolean);
+  m.innerHTML=`<div class="bar"><button class="b" id="addp">New palette</button></div>`+(db.palettes.length?`<div class="grid">${db.palettes.map(p=>{const cs=cols(p);
+    return`<div class="card" style="--c:${cs[0]?cs[0].hex:"#7048e8"}"><div style="display:flex;height:90px">${cs.map(c=>`<div title="${esc(c.name)}" style="flex:1;background-color:${c.hex}${c.photo?`;background-image:url(${c.photo});background-size:cover`:""}"></div>`).join("")||'<div style="flex:1;background:var(--bg)"></div>'}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><div class="meta">${cs.map(c=>esc(c.name)).join(", ")||"No colors yet"}</div>${p.notes?`<div class="dl">${esc(p.notes)}</div>`:""}</div>
+    <div class="act"><button data-pe="${p.id}">Edit</button><button class="rm" data-pr="${p.id}">Remove</button></div></div>`}).join("")}</div>`:`<div class="empty">No palettes yet. Make one from the colors in your catalog.</div>`);
+  $("#addp").onclick=()=>paletteForm(null);
+  m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>paletteForm(db.palettes.find(x=>x.id===b.dataset.pe)));
+  m.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const p=db.palettes.find(x=>x.id===b.dataset.pr);db.palettes=db.palettes.filter(x=>x.id!==p.id);save();render();toast('Removed "'+p.name+'"')});
+}
+function paletteForm(p){
+  const isNew=!p;p=p||{id:uid(),name:"",colors:[],notes:""};
+  const f=$("#frm");
+  f.innerHTML=`<h2>${isNew?"New":"Edit"} palette</h2>
+  <label class="full">Palette name<input name="name" required value="${esc(p.name)}"></label>
+  <div class="full"><div class="meta" style="margin-bottom:6px">Pick the colors in this palette</div><div style="max-height:220px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;padding:6px">
+   ${db.colors.map(c=>`<label class="row" style="padding:4px;flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-weight:600"><input type="checkbox" name="pc" value="${c.id}" ${p.colors.includes(c.id)?"checked":""}><span style="width:18px;height:18px;border-radius:50%;background:${c.hex};border:1px solid var(--line)"></span>${esc(c.name)}${c.brand?` <span class="meta">${esc(c.brand)}</span>`:""}</label>`).join("")||'<span class="meta">Add some colors first.</span>'}</div></div>
+  <label class="full">Notes<textarea name="notes" rows="2">${esc(p.notes)}</textarea></label>
+  <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="b alt" id="cx">Cancel</button> <button class="b">Save palette</button></div>`;
+  $("#cx").onclick=()=>$("#dlg").close();
+  f.onsubmit=()=>{const v=new FormData(f);p.name=(v.get("name")||"").trim();p.notes=(v.get("notes")||"").trim();p.colors=v.getAll("pc");if(isNew)db.palettes.unshift(p);save();render()};
+  $("#dlg").showModal();
+}
+
+/* ---------- BACKUP ---------- */
+function dataView(m){
+  m.innerHTML=`<p>Your catalog lives in this browser only. Download a backup before clearing your browser data or switching phones.</p>
+  <div class="bar"><button class="b" id="ex">Download backup</button><label class="b alt" style="flex-direction:row;cursor:pointer;border-radius:8px;padding:9px 14px">Restore backup<input type="file" id="im" accept=".json" hidden></label></div>
+  <div class="bar"><button class="b alt" id="ldex">Add example entries</button><button class="b alt" id="bn">Set banner photo</button>${db.banner?'<button class="b alt" id="bnr">Reset banner</button>':""}<input type="file" id="bnf" accept="image/*" hidden></div>
+  <p class="meta">${db.colors.length} colors · ${db.liquids.length} liquids · ${db.acc.filter(a=>a.q).length} accessory types</p>`;
+  $("#ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="nail-dip-catalog-backup.json";a.click()};
+  $("#ldex").onclick=()=>{if(hasEx()){alert("Examples are already in your catalog.");return}const x=sample();db.colors.push(...x.colors);db.liquids.push(...x.liquids);for(const a of x.acc)if(!db.acc.find(r=>r.k===a.k&&r.q))db.acc=db.acc.filter(r=>r.k!==a.k).concat(a);save();render()};
+  $("#bn").onclick=()=>{if(!lim().banner){ui.tab="plans";ui.pmsg="Custom banner photos are part of the Studio plan.";render();return}$("#bnf").click()};
+  $("#bnf").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1200/img.width),cv=document.createElement("canvas");cv.width=img.width*s;cv.height=img.height*s;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);db.banner=cv.toDataURL("image/jpeg",.75);save();render()};img.src=URL.createObjectURL(f)};
+  if($("#bnr"))$("#bnr").onclick=()=>{delete db.banner;save();render()};
+  $("#im").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.colors)throw 0;if(confirm("Replace your current catalog with this backup?")){db={colors:d.colors||[],liquids:d.liquids||[],acc:d.acc||[],banner:d.banner,palettes:d.palettes||[],seeded:1};save();render()}}catch(x){alert("That file is not a catalog backup.")}};
+}
+applyPlan();render();cloudInit();
+</script>
+</body>
+</html>
